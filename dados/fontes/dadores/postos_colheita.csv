@@ -1,0 +1,25 @@
+id_posto,nome,tipo,morada,cod_concelho,ativo,created_at
+1,Centro de Colheita de Coimbra,FIXO,"Praceta Lopes, 7",0603,True,2014-03-03 09:00:00
+2,Centro de Colheita de Aveiro,FIXO,"Largo Monteiro, 117",0105,True,2014-03-03 09:00:00
+3,Centro de Colheita de Leiria,FIXO,"Rua Monteiro, 161",1009,True,2014-03-03 09:00:00
+4,Posto Fixo da Figueira da Foz,FIXO,"Travessa Campos, 197",0605,True,2014-03-03 09:00:00
+5,Escola Secundária do Mondego,MOVEL,"Praceta Brito, 45",0603,True,2021-10-14 10:00:00
+6,Polo Universitário Norte,MOVEL,"Largo Martins, 75",0603,True,2023-01-19 10:00:00
+7,Junta de Freguesia de Buarcos,MOVEL,"Praceta Brito, 230",0605,True,2017-05-12 10:00:00
+8,Quartel dos Bombeiros de Cantanhede,MOVEL,"Largo Tavares, 188",0602,True,2018-04-27 10:00:00
+9,Pavilhão Municipal de Montemor,MOVEL,"Largo Figueiredo, 206",0611,True,2016-12-20 10:00:00
+10,Centro Cultural da Lousã,MOVEL,"Travessa Cunha, 85",0607,True,2021-05-22 10:00:00
+11,Parque Empresarial de Aveiro,MOVEL,"Avenida Fernandes, 57",0105,True,2017-04-16 10:00:00
+12,Universidade - Campus da Ria,MOVEL,"Largo Rodrigues, 108",0105,True,2023-01-05 10:00:00
+13,Junta de Freguesia da Gafanha,MOVEL,"Largo Campos, 4",0110,True,2018-03-23 10:00:00
+14,Fábrica Cerâmica do Vouga,MOVEL,"Travessa Vaz, 91",0101,True,2019-10-29 10:00:00
+15,Pavilhão Desportivo de Ovar,MOVEL,"Avenida Pires, 149",0115,True,2017-05-10 10:00:00
+16,Escola Básica de Oliveira do Bairro,MOVEL,"Travessa Azevedo, 75",0114,True,2018-09-06 10:00:00
+17,Mercado Municipal de Leiria,MOVEL,"Avenida Paiva, 218",1009,True,2023-12-04 10:00:00
+18,Instituto Politécnico - Campus 2,MOVEL,"Rua Dr. Antunes, 152",1009,True,2023-11-10 10:00:00
+19,Vidreira da Marinha,MOVEL,"Travessa Cunha, 236",1010,True,2017-09-12 10:00:00
+20,Centro Paroquial de Pombal,MOVEL,"Largo Barbosa, 108",1015,True,2022-07-12 10:00:00
+21,Mosteiro - Salão Paroquial,MOVEL,"Praceta Silva, 80",1004,True,2019-06-12 10:00:00
+22,Junta de Freguesia de Mira de Aire,MOVEL,"Rua Dr. Raposo, 79",1013,True,2019-05-10 10:00:00
+23,Associação Recreativa de Esgueira,MOVEL,"Avenida Martins, 175",0105,True,2016-08-23 10:00:00
+24,Seminário de Coimbra,MOVEL,"Avenida Matos, 123",0603,True,2019-07-07 10:00:00
