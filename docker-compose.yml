@@ -40,6 +40,7 @@ services:
 
   sgph:
     image: mysql:9.7
+    command: --secure-file-priv=/dados
     environment:
       MYSQL_ROOT_PASSWORD: 134679
       MYSQL_DATABASE: sgph
