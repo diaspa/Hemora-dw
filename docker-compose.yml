@@ -1,0 +1,67 @@
+services:
+  sgdd:
+    image: postgres:19
+    environment:
+      POSTGRES_USER: shut
+      POSTGRES_PASSWORD: 134679
+      POSTGRES_DB: sgdd
+    ports:
+      - "5433:5432"
+    volumes:
+      - doadores_system_data:/var/lib/postgresql
+      - ./fontes/dadores:/docker-entrypoint-initdb.d
+
+  sil:
+    image: postgres:19
+    environment:
+      POSTGRES_USER: shut
+      POSTGRES_PASSWORD: 134679
+      POSTGRES_DB: sil
+    ports:
+      - "5434:5432"
+    volumes:
+      - sil_data:/var/lib/postgresql
+      - ./fontes/laboratorio:/docker-entrypoint-initdb.d
+
+  sgi:
+    image: postgres:19
+    environment:
+      POSTGRES_USER: shut
+      POSTGRES_PASSWORD: 134679
+      POSTGRES_DB: sgi
+    ports:
+      - "5435:5432"
+    volumes:
+      - sgi_data:/var/lib/postgresql
+      - ./fontes/inventario:/docker-entrypoint-initdb.d
+
+  sgph:
+    image: mysql:9.7
+    environment:
+      MYSQL_ROOT_PASSWORD: 134679
+      MYSQL_DATABASE: sgph
+      MYSQL_USER: shut
+      MYSQL_PASSWORD: 134679
+    ports:
+      - "3307:3306"
+    volumes:
+      - sgph_data:/var/lib/mysql
+      - ./fontes/pedidos:/docker-entrypoint-initdb.d
+
+  dw:
+    image: postgres:19
+    environment:
+      POSTGRES_USER: shut
+      POSTGRES_PASSWORD: 134679
+      POSTGRES_DB: dw
+    ports:
+      - "5436:5432"
+    volumes:
+      - Medallion_dataWareHouse:/var/lib/postgresql
+
+volumes:
+  doadores_system_data:
+  sil_data:
+  sgi_data:
+  sgph_data:
+  Medallion_dataWareHouse:
