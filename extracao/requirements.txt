@@ -1,0 +1,4 @@
+psycopg[binary]==3.2.3
+# [rsa] instala também a biblioteca cryptography, de que o PyMySQL precisa para
+# a autenticação por omissão do MySQL 8+ (caching_sha2_password).
+PyMySQL[rsa]==1.1.1

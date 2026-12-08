@@ -65,6 +65,19 @@ services:
       - dw_data:/var/lib/postgresql
       - ./dw:/docker-entrypoint-initdb.d
 
+  extracao:
+    build: ./extracao
+    environment:
+      DB_USER: shut
+      DB_PASSWORD: 134679
+    depends_on:
+      - sgdd
+      - sil
+      - sgi
+      - sgph
+      - dw
+    profiles: ["pipeline"]
+
 volumes:
   doadores_system_data:
   sil_data:
