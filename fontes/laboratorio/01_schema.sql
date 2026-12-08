@@ -6,7 +6,7 @@ CREATE TABLE componentes (
     cod_componente           VARCHAR(4)   PRIMARY KEY,
     descricao                VARCHAR(60)  NOT NULL,
     validade_dias            SMALLINT     NOT NULL,
-    temperatura_conservacao  VARCHAR(20)  NOT NULL
+    temperatura_conservacao  VARCHAR(30)  NOT NULL
 );
 
 CREATE TABLE rececoes (
