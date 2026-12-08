@@ -10,6 +10,7 @@ services:
     volumes:
       - doadores_system_data:/var/lib/postgresql
       - ./fontes/dadores:/docker-entrypoint-initdb.d
+      - ./dados/fontes/dadores:/dados
 
   sil:
     image: postgres:19
@@ -22,6 +23,7 @@ services:
     volumes:
       - sil_data:/var/lib/postgresql
       - ./fontes/laboratorio:/docker-entrypoint-initdb.d
+      - ./dados/fontes/laboratorio:/dados
 
   sgi:
     image: postgres:19
@@ -34,6 +36,7 @@ services:
     volumes:
       - sgi_data:/var/lib/postgresql
       - ./fontes/inventario:/docker-entrypoint-initdb.d
+      - ./dados/fontes/inventario:/dados
 
   sgph:
     image: mysql:9.7
@@ -47,6 +50,7 @@ services:
     volumes:
       - sgph_data:/var/lib/mysql
       - ./fontes/pedidos:/docker-entrypoint-initdb.d
+      - ./dados/fontes/pedidos:/dados
 
   dw:
     image: postgres:19
@@ -57,11 +61,11 @@ services:
     ports:
       - "5436:5432"
     volumes:
-      - Medallion_dataWareHouse:/var/lib/postgresql
+      - dw_data:/var/lib/postgresql
 
 volumes:
   doadores_system_data:
   sil_data:
   sgi_data:
   sgph_data:
-  Medallion_dataWareHouse:
+  dw_data:
