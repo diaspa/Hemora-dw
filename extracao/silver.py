@@ -41,6 +41,27 @@ CHAVES = {
     "sgph_linhas_pedido": ["id_linha"],
 }
 
+# Tabela que regista as fotografias da Bronze que já foram processadas.
+CONTROLO = """
+CREATE TABLE IF NOT EXISTS silver._controlo (
+    tabela TEXT NOT NULL,
+    extraido_em TIMESTAMP NOT NULL,
+    processado_em TIMESTAMP NOT NULL DEFAULT now(),
+    PRIMARY KEY (tabela, extraido_em)
+)
+"""
+
+# Tabela que guarda as linhas recusadas pelas regras de qualidade.
+REJEITADOS = """
+CREATE TABLE IF NOT EXISTS silver._rejeitados (
+    id_rejeitado BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    tabela TEXT NOT NULL,
+    extraido_em  TIMESTAMP NOT NULL,
+    motivo TEXT NOT NULL,
+    linha TEXT NOT NULL
+)
+"""
+
 
 def ler_bronze(cur):
     """Devolve {tabela: [(coluna, tipo), ...]} com as tabelas e colunas do schema bronze."""
@@ -84,6 +105,14 @@ def main():
         if tabela not in tabelas:
             print("Não existe na Bronze:", tabela)
             
+        # Passo 4: criar as tabelas auxiliares da Silver.
+    cur.execute("CREATE SCHEMA IF NOT EXISTS silver")
+    cur.execute(CONTROLO)
+    cur.execute(REJEITADOS)
+    con.commit()
+    print("Tabelas auxiliares criadas")
+
+    
     con.close()
 
 
