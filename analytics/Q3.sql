@@ -1,0 +1,5 @@
+-- Q1 e Q3. Taxa de desperdício = sacos expirados ÷ sacos produzidos
+-- Mede só a parte dos expirados. Para a taxa total, somar também as
+-- rejeições laboratoriais (Star 2).
+-- Q3 usa a mesma conta, mas é uma aproximação: as stars não ligam
+-- cada unidade ao pedido que a consumiu.
