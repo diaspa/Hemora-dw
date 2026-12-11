@@ -62,6 +62,17 @@ CREATE TABLE IF NOT EXISTS silver._rejeitados (
 )
 """
 
+# As seis colunas que guardam o histórico em cada tabela da Silver.
+COLUNAS_TECNICAS = """
+    sk_versao   BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    _hash       CHAR(32)  NOT NULL,
+    _valido_de  TIMESTAMP NOT NULL,
+    _valido_ate TIMESTAMP,
+    _operacao   CHAR(1)   NOT NULL,
+    _removido   BOOLEAN   NOT NULL DEFAULT FALSE
+"""
+
+
 
 def ler_bronze(cur):
     """Devolve {tabela: [(coluna, tipo), ...]} com as tabelas e colunas do schema bronze."""
@@ -85,6 +96,36 @@ def ler_bronze(cur):
 
 
 
+def sql_criar_tabela(tabela, colunas):
+    """Devolve o texto SQL que cria a tabela da Silver com as colunas da Bronze."""
+    # Passo 1: começar o texto com o nome da tabela e as colunas técnicas.
+    texto = "CREATE TABLE IF NOT EXISTS silver." + tabela + " ("
+    texto = texto + COLUNAS_TECNICAS
+
+    # Passo 2: juntar as colunas da Bronze, cada uma com uma vírgula à frente.
+    for coluna, tipo in colunas:
+        texto = texto + ",\n    " + coluna + " " + tipo
+
+    # Passo 3: fechar o parêntese.
+    texto = texto + "\n)"
+    return texto
+
+
+
+def sql_criar_indice(tabela, chave):
+    """Devolve o texto SQL que cria o índice único das versões atuais."""
+    # Passo 1: juntar as colunas da chave, separadas por vírgula.
+    colunas = ""
+    for coluna in chave:
+        if colunas != "":
+            colunas = colunas + ", "
+        colunas = colunas + coluna
+
+    # Passo 2: escrever o índice, só para as linhas com _valido_ate vazio.
+    texto = "CREATE UNIQUE INDEX IF NOT EXISTS ix_" + tabela + "_atual"
+    texto = texto + " ON silver." + tabela + " (" + colunas + ")"
+    texto = texto + " WHERE _valido_ate IS NULL"
+    return texto
 
 
 def main():
@@ -105,18 +146,30 @@ def main():
         if tabela not in tabelas:
             print("Não existe na Bronze:", tabela)
             
-        # Passo 4: criar as tabelas auxiliares da Silver.
+    # Passo 4: criar as tabelas auxiliares da Silver.
     cur.execute("CREATE SCHEMA IF NOT EXISTS silver")
     cur.execute(CONTROLO)
     cur.execute(REJEITADOS)
     con.commit()
     print("Tabelas auxiliares criadas")
 
-    
+
+    # Passo 5: criar as tabelas da Silver, uma por cada tabela da Bronze.
+    for tabela in tabelas:
+        sql = sql_criar_tabela(tabela, tabelas[tabela])
+        cur.execute(sql)
+    con.commit()
+    print(len(tabelas), "tabelas criadas na Silver")
+
+
+    # Passo 6: criar o índice único de cada tabela, com a chave de negócio.
+    for tabela in CHAVES:
+        sql = sql_criar_indice(tabela, CHAVES[tabela])
+        cur.execute(sql)
+    con.commit()
+    print(len(CHAVES), "índices criados na Silver")
+
     con.close()
-
-
-
 
 if __name__ == "__main__":
     main()
