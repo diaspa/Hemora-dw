@@ -16,7 +16,7 @@ ORDER BY d.ano, d.mes;
 
 
 
-Q1 (expiração). Sacos expirados por mês, tipo e grupo
+-- Q1 (expiração). Sacos expirados por mês, tipo e grupo
 -- ---------------------------------------------------------------------
 SELECT d.ano,
        d.mes,
