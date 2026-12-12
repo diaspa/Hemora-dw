@@ -1,7 +1,7 @@
 """Confere os CSV gerados: integridade entre sistemas e padrões de negócio pedidos ao gerador.
 
 Como correr, na pasta Hemora-dw (depois de gerar_historico.py):
-    python gerador/verificar.py
+    python scripts/gerador/verificar.py
 """
 from pathlib import Path
 
