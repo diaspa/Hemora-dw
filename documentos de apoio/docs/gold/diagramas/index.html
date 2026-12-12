@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<title>Hemora - modelo dimensional Gold</title>
+<style>
+  body { font-family: "Segoe UI", Calibri, Helvetica, Arial, sans-serif; margin: 0;
+         background: #EEF1F5; color: #1A1A1A; }
+  header { background: #8C1D18; color: #fff; padding: 22px 32px; }
+  header h1 { margin: 0 0 6px; font-size: 21px; }
+  header p { margin: 0; font-size: 13px; opacity: .92; }
+  nav { background: #fff; padding: 12px 32px; border-bottom: 1px solid #D5DBE3;
+        position: sticky; top: 0; z-index: 5; }
+  nav a { color: #8C1D18; text-decoration: none; font-size: 13px; margin-right: 22px; font-weight: 600; }
+  main { padding: 24px 32px 70px; }
+  h2 { font-size: 17px; margin: 34px 0 6px; padding-bottom: 8px;
+       border-bottom: 2px solid #8C1D18; }
+  h2 + p.pasta { margin: 0 0 16px; font-size: 12px; color: #5A6472; font-family: Consolas, monospace; }
+  figure { margin: 0 0 24px; background: #fff; border: 1px solid #D5DBE3;
+           border-radius: 10px; padding: 14px; overflow-x: auto; }
+  figure img { display: block; max-width: 100%; height: auto; }
+  figcaption { font-size: 12.5px; color: #1A1A1A; padding-top: 10px; font-weight: 600; }
+  figcaption span { color: #5A6472; font-weight: 400; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Hemora &middot; modelo dimensional da Gold</h1>
+  <p>Tres cadeias de valor, cada uma com uma tabela principal construida a partir dos seus factos de detalhe.
+     Uma pasta por cadeia. Para exportar em PNG: botao direito sobre a imagem, guardar como.</p>
+</header>
+<nav>
+  <a href="#c1">1. A dadiva</a>
+  <a href="#c2">2. O produto</a>
+  <a href="#c3">3. O pedido</a>
+</nav>
+<main>
+<h2 id="c1">Cadeia 1 &mdash; A dádiva &nbsp;(do check-in ao check-out)</h2>
+<p class="pasta">diagramas/cadeia-dadiva/ &nbsp;&middot;&nbsp; SQL em dw/04_gold.sql, secção 2</p>
+  <figure><img src="cadeia-dadiva/visao-geral.svg" alt="Visão geral da cadeia">
+    <figcaption>Visão geral da cadeia <span>&middot; cadeia-dadiva/visao-geral.svg</span></figcaption></figure>
+  <figure><img src="cadeia-dadiva/principal.svg" alt="Tabela principal: fact_dadiva">
+    <figcaption>Tabela principal: fact_dadiva <span>&middot; cadeia-dadiva/principal.svg</span></figcaption></figure>
+  <figure><img src="cadeia-dadiva/detalhe-1-check-in.svg" alt="Detalhe 1: fact_check_in">
+    <figcaption>Detalhe 1: fact_check_in <span>&middot; cadeia-dadiva/detalhe-1-check-in.svg</span></figcaption></figure>
+  <figure><img src="cadeia-dadiva/detalhe-2-triagem.svg" alt="Detalhe 2: fact_triagem">
+    <figcaption>Detalhe 2: fact_triagem <span>&middot; cadeia-dadiva/detalhe-2-triagem.svg</span></figcaption></figure>
+  <figure><img src="cadeia-dadiva/detalhe-3-colheita.svg" alt="Detalhe 3: fact_colheita">
+    <figcaption>Detalhe 3: fact_colheita <span>&middot; cadeia-dadiva/detalhe-3-colheita.svg</span></figcaption></figure>
+  <figure><img src="cadeia-dadiva/detalhe-4-check-out.svg" alt="Detalhe 4: fact_check_out">
+    <figcaption>Detalhe 4: fact_check_out <span>&middot; cadeia-dadiva/detalhe-4-check-out.svg</span></figcaption></figure>
+  <figure><img src="cadeia-dadiva/detalhe-5-suspensao.svg" alt="Detalhe 5: fact_suspensao">
+    <figcaption>Detalhe 5: fact_suspensao <span>&middot; cadeia-dadiva/detalhe-5-suspensao.svg</span></figcaption></figure>
+<h2 id="c2">Cadeia 2 &mdash; O produto &nbsp;(do envio ao registo em stock)</h2>
+<p class="pasta">diagramas/cadeia-produto/ &nbsp;&middot;&nbsp; SQL em dw/04_gold.sql, secção 3</p>
+  <figure><img src="cadeia-produto/visao-geral.svg" alt="Visão geral da cadeia">
+    <figcaption>Visão geral da cadeia <span>&middot; cadeia-produto/visao-geral.svg</span></figcaption></figure>
+  <figure><img src="cadeia-produto/principal.svg" alt="Tabela principal: fact_processamento_produto">
+    <figcaption>Tabela principal: fact_processamento_produto <span>&middot; cadeia-produto/principal.svg</span></figcaption></figure>
+  <figure><img src="cadeia-produto/detalhe-1-envio.svg" alt="Detalhe 1: fact_envio">
+    <figcaption>Detalhe 1: fact_envio <span>&middot; cadeia-produto/detalhe-1-envio.svg</span></figcaption></figure>
+  <figure><img src="cadeia-produto/detalhe-2-chegada.svg" alt="Detalhe 2: fact_chegada">
+    <figcaption>Detalhe 2: fact_chegada <span>&middot; cadeia-produto/detalhe-2-chegada.svg</span></figcaption></figure>
+  <figure><img src="cadeia-produto/detalhe-3-analise.svg" alt="Detalhe 3: fact_analise">
+    <figcaption>Detalhe 3: fact_analise <span>&middot; cadeia-produto/detalhe-3-analise.svg</span></figcaption></figure>
+  <figure><img src="cadeia-produto/detalhe-4-reparticao.svg" alt="Detalhe 4: fact_reparticao (muda o grão)">
+    <figcaption>Detalhe 4: fact_reparticao &nbsp;(aqui muda o grão) <span>&middot; cadeia-produto/detalhe-4-reparticao.svg</span></figcaption></figure>
+  <figure><img src="cadeia-produto/detalhe-5-embalagem.svg" alt="Detalhe 5: fact_embalagem">
+    <figcaption>Detalhe 5: fact_embalagem <span>&middot; cadeia-produto/detalhe-5-embalagem.svg</span></figcaption></figure>
+  <figure><img src="cadeia-produto/detalhe-6-registo-stock.svg" alt="Detalhe 6: fact_registo_stock">
+    <figcaption>Detalhe 6: fact_registo_stock <span>&middot; cadeia-produto/detalhe-6-registo-stock.svg</span></figcaption></figure>
+<h2 id="c3">Cadeia 3 &mdash; O pedido &nbsp;(do pedido do hospital à entrega)</h2>
+<p class="pasta">diagramas/cadeia-pedido/ &nbsp;&middot;&nbsp; SQL em dw/04_gold.sql, secção 4</p>
+  <figure><img src="cadeia-pedido/visao-geral.svg" alt="Visão geral da cadeia">
+    <figcaption>Visão geral da cadeia <span>&middot; cadeia-pedido/visao-geral.svg</span></figcaption></figure>
+  <figure><img src="cadeia-pedido/principal.svg" alt="Tabela principal: fact_gestao_pedidos">
+    <figcaption>Tabela principal: fact_gestao_pedidos <span>&middot; cadeia-pedido/principal.svg</span></figcaption></figure>
+  <figure><img src="cadeia-pedido/detalhe-0-snapshot-stock.svg" alt="Detalhe 0: fact_stock_diario (já existia)">
+    <figcaption>Detalhe 0: fact_stock_diario &nbsp;(já existia, reaproveitado) <span>&middot; cadeia-pedido/detalhe-0-snapshot-stock.svg</span></figcaption></figure>
+  <figure><img src="cadeia-pedido/detalhe-1-pedido-hospital.svg" alt="Detalhe 1: fact_pedido_hospital">
+    <figcaption>Detalhe 1: fact_pedido_hospital <span>&middot; cadeia-pedido/detalhe-1-pedido-hospital.svg</span></figcaption></figure>
+  <figure><img src="cadeia-pedido/detalhe-2-snapshot-pedidos.svg" alt="Detalhe 2: fact_snapshot_pedidos">
+    <figcaption>Detalhe 2: fact_snapshot_pedidos <span>&middot; cadeia-pedido/detalhe-2-snapshot-pedidos.svg</span></figcaption></figure>
+  <figure><img src="cadeia-pedido/detalhe-3-distribuicao-envio.svg" alt="Detalhe 3: fact_distribuicao_envio">
+    <figcaption>Detalhe 3: fact_distribuicao_envio <span>&middot; cadeia-pedido/detalhe-3-distribuicao-envio.svg</span></figcaption></figure>
+  <figure><img src="cadeia-pedido/detalhe-4-atualizacao-stock.svg" alt="Detalhe 4: fact_atualizacao_stock">
+    <figcaption>Detalhe 4: fact_atualizacao_stock <span>&middot; cadeia-pedido/detalhe-4-atualizacao-stock.svg</span></figcaption></figure>
+  <figure><img src="cadeia-pedido/detalhe-5-chegada-hospital.svg" alt="Detalhe 5: fact_chegada_hospital">
+    <figcaption>Detalhe 5: fact_chegada_hospital <span>&middot; cadeia-pedido/detalhe-5-chegada-hospital.svg</span></figcaption></figure>
+</main>
+</body>
+</html>

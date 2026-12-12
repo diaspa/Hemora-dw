@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1086" height="819" viewBox="0 0 1086 819">
+<rect width="1086" height="819" fill="#FFFFFF"/>
+<text x="40" y="36" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="19" font-weight="700" fill="#1A1A1A">Pedido 2  -  Snapshot diario dos pedidos em aberto</text>
+<text x="40" y="58" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="12.5" fill="#5A6472">Grao: uma linha de pedido ainda por satisfazer, num dia</text>
+<text x="40" y="75" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="12.5" fill="#5A6472">Origem: derivada de fact_pedido_hospital e das expedicoes ja feitas</text>
+<line x1="308" y1="179.5" x2="378" y2="337.2" stroke="#8A94A6" stroke-width="1.4"/>
+<circle cx="378" cy="337.2" r="3.2" fill="#8A94A6"/>
+<line x1="308" y1="388.5" x2="378" y2="397.4" stroke="#8A94A6" stroke-width="1.4"/>
+<circle cx="378" cy="397.4" r="3.2" fill="#8A94A6"/>
+<line x1="308" y1="569.0" x2="378" y2="457.6" stroke="#8A94A6" stroke-width="1.4"/>
+<circle cx="378" cy="457.6" r="3.2" fill="#8A94A6"/>
+<line x1="308" y1="712.5" x2="378" y2="517.8" stroke="#8A94A6" stroke-width="1.4"/>
+<circle cx="378" cy="517.8" r="3.2" fill="#8A94A6"/>
+<line x1="778" y1="292.5" x2="708" y2="352.2" stroke="#8A94A6" stroke-width="1.4"/>
+<circle cx="708" cy="352.2" r="3.2" fill="#8A94A6"/>
+<line x1="778" y1="427.5" x2="708" y2="427.5" stroke="#8A94A6" stroke-width="1.4"/>
+<circle cx="708" cy="427.5" r="3.2" fill="#8A94A6"/>
+<line x1="778" y1="562.5" x2="708" y2="502.8" stroke="#8A94A6" stroke-width="1.4"/>
+<circle cx="708" cy="502.8" r="3.2" fill="#8A94A6"/>
+<rect x="40" y="86.0" width="268" height="187" rx="7" fill="#F2F9F5" stroke="#1C6B4A" stroke-width="1.6"/>
+<path d="M40 114.0 v-21 a7,7 0 0 1 7,-7 h254 a7,7 0 0 1 7,7 v21 z" fill="#1C6B4A"/>
+<text x="51" y="105.0" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="600" fill="#FFFFFF">dim_data</text>
+<text x="51" y="127.0" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="10.5" font-style="italic" fill="#5A6472">papel: dia da fotografia</text>
+<text x="51" y="145.0" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#1C6B4A">PK</text>
+<text x="84" y="145.0" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="11.5" fill="#1A1A1A">sk_data</text>
+<text x="84" y="164.0" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="11.5" fill="#1A1A1A">data</text>
+<text x="84" y="183.0" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="11.5" fill="#1A1A1A">dia</text>
+<text x="84" y="202.0" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="11.5" fill="#1A1A1A">dia_semana</text>
+<text x="84" y="221.0" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="11.5" fill="#1A1A1A">mes</text>
+<text x="84" y="240.0" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="11.5" fill="#1A1A1A">ano</text>
+<text x="84" y="259.0" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="11.5" fill="#1A1A1A">fim_semana</text>
+<rect x="40" y="295.0" width="268" height="187" rx="7" fill="#F2F9F5" stroke="#1C6B4A" stroke-width="1.6"/>
+<path d="M40 323.0 v-21 a7,7 0 0 1 7,-7 h254 a7,7 0 0 1 7,7 v21 z" fill="#1C6B4A"/>
+<text x="51" y="314.0" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="600" fill="#FFFFFF">dim_data</text>
+<text x="51" y="336.0" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="10.5" font-style="italic" fill="#5A6472">papel 2: data do pedido</text>
+<text x="51" y="354.0" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#1C6B4A">PK</text>
+<text x="84" y="354.0" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="11.5" fill="#1A1A1A">sk_data</text>
+<text x="84" y="373.0" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="11.5" fill="#1A1A1A">data</text>
+<text x="84" y="392.0" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="11.5" fill="#1A1A1A">dia</text>
+<text x="84" y="411.0" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="11.5" fill="#1A1A1A">dia_semana</text>
+<text x="84" y="430.0" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="11.5" fill="#1A1A1A">mes</text>
+<text x="84" y="449.0" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="11.5" fill="#1A1A1A">ano</text>
+<text x="84" y="468.0" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="11.5" fill="#1A1A1A">fim_semana</text>
+<rect x="40" y="504.0" width="268" height="130" rx="7" fill="#F2F9F5" stroke="#1C6B4A" stroke-width="1.6"/>
+<path d="M40 532.0 v-21 a7,7 0 0 1 7,-7 h254 a7,7 0 0 1 7,7 v21 z" fill="#1C6B4A"/>
+<text x="51" y="523.0" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="600" fill="#FFFFFF">dim_local</text>
+<text x="51" y="545.0" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="10.5" font-style="italic" fill="#5A6472">papel: hospital</text>
+<text x="51" y="563.0" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#1C6B4A">PK</text>
+<text x="84" y="563.0" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="11.5" fill="#1A1A1A">sk_local</text>
+<text x="84" y="582.0" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="11.5" fill="#1A1A1A">nome</text>
+<text x="84" y="601.0" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="11.5" fill="#1A1A1A">tipo_local</text>
+<text x="84" y="620.0" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="11.5" fill="#1A1A1A">localidade</text>
+<rect x="40" y="656.0" width="268" height="113" rx="7" fill="#F2F9F5" stroke="#1C6B4A" stroke-width="1.6"/>
+<path d="M40 684.0 v-21 a7,7 0 0 1 7,-7 h254 a7,7 0 0 1 7,7 v21 z" fill="#1C6B4A"/>
+<text x="51" y="675.0" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="600" fill="#FFFFFF">dim_tipo_produto</text>
+<text x="51" y="698.0" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#1C6B4A">PK</text>
+<text x="84" y="698.0" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="11.5" fill="#1A1A1A">sk_tipo_produto</text>
+<text x="51" y="717.0" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#1C6B4A">BK</text>
+<text x="84" y="717.0" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="11.5" fill="#1A1A1A">cod_componente</text>
+<text x="84" y="736.0" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="11.5" fill="#1A1A1A">tipo_produto</text>
+<text x="84" y="755.0" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="11.5" fill="#1A1A1A">categoria</text>
+<rect x="778" y="236.0" width="268" height="113" rx="7" fill="#F2F9F5" stroke="#1C6B4A" stroke-width="1.6"/>
+<path d="M778 264.0 v-21 a7,7 0 0 1 7,-7 h254 a7,7 0 0 1 7,7 v21 z" fill="#1C6B4A"/>
+<text x="789" y="255.0" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="600" fill="#FFFFFF">dim_grupo_sanguineo</text>
+<text x="789" y="278.0" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#1C6B4A">PK</text>
+<text x="822" y="278.0" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="11.5" fill="#1A1A1A">sk_grupo_sanguineo</text>
+<text x="822" y="297.0" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="11.5" fill="#1A1A1A">grupo</text>
+<text x="822" y="316.0" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="11.5" fill="#1A1A1A">grupo_abo</text>
+<text x="822" y="335.0" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="11.5" fill="#1A1A1A">fator_rh</text>
+<rect x="778" y="371.0" width="268" height="113" rx="7" fill="#F4F7FB" stroke="#1F3A5F" stroke-width="1.6"/>
+<path d="M778 399.0 v-21 a7,7 0 0 1 7,-7 h254 a7,7 0 0 1 7,7 v21 z" fill="#1F3A5F"/>
+<text x="789" y="390.0" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="600" fill="#FFFFFF">dim_urgencia</text>
+<text x="789" y="413.0" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#1F3A5F">PK</text>
+<text x="822" y="413.0" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="11.5" fill="#1A1A1A">sk_urgencia</text>
+<text x="822" y="432.0" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="11.5" fill="#1A1A1A">nivel</text>
+<text x="822" y="451.0" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="11.5" fill="#1A1A1A">descricao</text>
+<text x="822" y="470.0" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="11.5" fill="#1A1A1A">prioritario</text>
+<rect x="778" y="506.0" width="268" height="113" rx="7" fill="#F4F7FB" stroke="#1F3A5F" stroke-width="1.6"/>
+<path d="M778 534.0 v-21 a7,7 0 0 1 7,-7 h254 a7,7 0 0 1 7,7 v21 z" fill="#1F3A5F"/>
+<text x="789" y="525.0" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="600" fill="#FFFFFF">dim_estado_linha  (junk)</text>
+<text x="789" y="548.0" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#1F3A5F">PK</text>
+<text x="822" y="548.0" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="11.5" fill="#1A1A1A">sk_estado_linha</text>
+<text x="822" y="567.0" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="11.5" fill="#1A1A1A">estado</text>
+<text x="822" y="586.0" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="11.5" fill="#1A1A1A">fechada</text>
+<text x="822" y="605.0" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="11.5" fill="#1A1A1A">satisfeita</text>
+<rect x="378" y="277.0" width="330" height="301" rx="7" fill="#FDF4F3" stroke="#8C1D18" stroke-width="1.6"/>
+<path d="M378 305.0 v-21 a7,7 0 0 1 7,-7 h316 a7,7 0 0 1 7,7 v21 z" fill="#8C1D18"/>
+<text x="389" y="296.0" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="600" fill="#FFFFFF">fact_snapshot_pedidos</text>
+<text x="389" y="318.0" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="10.5" font-style="italic" fill="#5A6472">snapshot periodico  |  medida SEMI-ADITIVA</text>
+<text x="389" y="336.0" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#8C1D18">FK</text>
+<text x="422" y="336.0" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="11.5" fill="#1A1A1A">sk_data</text>
+<text x="389" y="355.0" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#8C1D18">FK</text>
+<text x="422" y="355.0" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="11.5" fill="#1A1A1A">sk_data_pedido</text>
+<text x="389" y="374.0" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#8C1D18">FK</text>
+<text x="422" y="374.0" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="11.5" fill="#1A1A1A">sk_local</text>
+<text x="389" y="393.0" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#8C1D18">FK</text>
+<text x="422" y="393.0" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="11.5" fill="#1A1A1A">sk_tipo_produto</text>
+<text x="389" y="412.0" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#8C1D18">FK</text>
+<text x="422" y="412.0" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="11.5" fill="#1A1A1A">sk_grupo_sanguineo</text>
+<text x="389" y="431.0" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#8C1D18">FK</text>
+<text x="422" y="431.0" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="11.5" fill="#1A1A1A">sk_urgencia</text>
+<text x="389" y="450.0" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#8C1D18">FK</text>
+<text x="422" y="450.0" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="11.5" fill="#1A1A1A">sk_estado_linha</text>
+<text x="389" y="469.0" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#8C1D18">DD</text>
+<text x="422" y="469.0" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="11.5" fill="#1A1A1A">num_pedido</text>
+<text x="389" y="488.0" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#8C1D18">DD</text>
+<text x="422" y="488.0" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="11.5" fill="#1A1A1A">id_linha</text>
+<text x="389" y="507.0" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#8C1D18">M</text>
+<text x="422" y="507.0" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="11.5" fill="#1A1A1A">qtd_pedida</text>
+<text x="389" y="526.0" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#8C1D18">M</text>
+<text x="422" y="526.0" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="11.5" fill="#1A1A1A">qtd_ja_entregue</text>
+<text x="389" y="545.0" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#8C1D18">M</text>
+<text x="422" y="545.0" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="11.5" fill="#1A1A1A">qtd_por_satisfazer  SEMI-ADITIVA</text>
+<text x="389" y="564.0" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#8C1D18">M</text>
+<text x="422" y="564.0" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="11.5" fill="#1A1A1A">dias_em_espera</text>
+<rect x="40" y="787" width="11" height="11" fill="#1C6B4A"/>
+<text x="57" y="797" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="11" fill="#5A6472">dimensao conforme (partilhada)</text>
+<rect x="265" y="787" width="11" height="11" fill="#1F3A5F"/>
+<text x="282" y="797" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="11" fill="#5A6472">dimensao local deste star</text>
+<rect x="480" y="787" width="11" height="11" fill="#8C1D18"/>
+<text x="497" y="797" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="11" fill="#5A6472">tabela de factos    FK chave estrangeira    DD dimensao degenerada    M medida</text>
+</svg>

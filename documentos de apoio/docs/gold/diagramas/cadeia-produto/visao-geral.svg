@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1450" height="790" viewBox="0 0 1450 790">
+<rect width="1450" height="790" fill="#FFFFFF"/>
+<defs><marker id="seta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#8A94A6"/></marker></defs>
+<text x="40" y="42" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#1A1A1A">Cadeia 2, o produto: seis factos de detalhe e uma tabela principal</text>
+<text x="40" y="68" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="12.5" fill="#5A6472">Do saco que sai do posto ate a unidade de componente registada em stock.</text>
+<text x="40" y="86" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="12.5" fill="#5A6472">ATENCAO ao passo 4: ate la conta-se por dadiva, a partir dali conta-se por unidade. Uma dadiva da 2 unidades;</text>
+<text x="40" y="104" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="12.5" fill="#5A6472">4 dadivas dao 1 pool de plaquetas. Por isso a tabela principal tem de ser ao grao da unidade.</text>
+<rect x="40" y="112" width="1370" height="112" rx="9" fill="#FDF4F3" stroke="#8C1D18" stroke-width="2.6"/>
+<text x="58" y="142" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#8C1D18">fact_processamento_produto   -   tabela principal</text>
+<text x="58" y="166" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="12.5" fill="#5A6472">Snapshot acumulado. Uma linha = uma unidade de componente, do envio ao registo em stock. 125 011 linhas.</text>
+<text x="58" y="186" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="12.5" fill="#5A6472">Funil: chegou_conforme, analise_aprovada, foi_liberada, entrou_em_stock.  Tempos entre os seis marcos.</text>
+<text x="58" y="206" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="12.5" fill="#5A6472">Nas plaquetas nao ha dadiva de origem unica: num_dadiva fica vazio e dadivas_origem vale 4.</text>
+<rect x="40" y="292" width="205" height="104" rx="8" fill="#FDF4F3" stroke="#8C1D18" stroke-width="1.8"/>
+<text x="53" y="317" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#8C1D18">1. Envio</text>
+<text x="53" y="338" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="12" fill="#1A1A1A">fact_envio</text>
+<text x="53" y="360" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="10.5" fill="#5A6472">sai do posto  (derivado)</text>
+<text x="53" y="381" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="11" fill="#5A6472">58 216 linhas</text>
+<line x1="248" y1="344.0" x2="267" y2="344.0" stroke="#8A94A6" stroke-width="2" marker-end="url(#seta)"/>
+<line x1="142.5" y1="288" x2="142.5" y2="230" stroke="#8C1D18" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#seta)"/>
+<rect x="273" y="292" width="205" height="104" rx="8" fill="#FDF4F3" stroke="#8C1D18" stroke-width="1.8"/>
+<text x="286" y="317" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#8C1D18">2. Chegada</text>
+<text x="286" y="338" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="12" fill="#1A1A1A">fact_chegada</text>
+<text x="286" y="360" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="10.5" fill="#5A6472">entra no laboratorio</text>
+<text x="286" y="381" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="11" fill="#5A6472">58 216 linhas</text>
+<line x1="481" y1="344.0" x2="500" y2="344.0" stroke="#8A94A6" stroke-width="2" marker-end="url(#seta)"/>
+<line x1="375.5" y1="288" x2="375.5" y2="230" stroke="#8C1D18" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#seta)"/>
+<rect x="506" y="292" width="205" height="104" rx="8" fill="#FDF4F3" stroke="#8C1D18" stroke-width="1.8"/>
+<text x="519" y="317" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#8C1D18">3. Analise</text>
+<text x="519" y="338" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="12" fill="#1A1A1A">fact_analise</text>
+<text x="519" y="360" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="10.5" fill="#5A6472">5 testes por dadiva</text>
+<text x="519" y="381" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="11" fill="#5A6472">281 575 linhas</text>
+<line x1="714" y1="344.0" x2="733" y2="344.0" stroke="#8A94A6" stroke-width="2" marker-end="url(#seta)"/>
+<line x1="608.5" y1="288" x2="608.5" y2="230" stroke="#8C1D18" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#seta)"/>
+<rect x="739" y="292" width="205" height="104" rx="8" fill="#FDF4F3" stroke="#8C1D18" stroke-width="1.8"/>
+<text x="752" y="317" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#8C1D18">4. Reparticao</text>
+<text x="752" y="338" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="12" fill="#1A1A1A">fact_reparticao</text>
+<text x="752" y="360" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="10.5" fill="#5A6472">MUDA O GRAO: unidades</text>
+<text x="752" y="381" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="11" fill="#5A6472">125 011 linhas</text>
+<line x1="947" y1="344.0" x2="966" y2="344.0" stroke="#8A94A6" stroke-width="2" marker-end="url(#seta)"/>
+<line x1="841.5" y1="288" x2="841.5" y2="230" stroke="#8C1D18" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#seta)"/>
+<rect x="972" y="292" width="205" height="104" rx="8" fill="#FDF4F3" stroke="#8C1D18" stroke-width="1.8"/>
+<text x="985" y="317" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#8C1D18">5. Embalagem</text>
+<text x="985" y="338" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="12" fill="#1A1A1A">fact_embalagem</text>
+<text x="985" y="360" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="10.5" fill="#5A6472">libertacao  (derivado)</text>
+<text x="985" y="381" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="11" fill="#5A6472">123 295 linhas</text>
+<line x1="1180" y1="344.0" x2="1199" y2="344.0" stroke="#8A94A6" stroke-width="2" marker-end="url(#seta)"/>
+<line x1="1074.5" y1="288" x2="1074.5" y2="230" stroke="#8C1D18" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#seta)"/>
+<rect x="1205" y="292" width="205" height="104" rx="8" fill="#FDF4F3" stroke="#8C1D18" stroke-width="1.8"/>
+<text x="1218" y="317" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#8C1D18">6. Registo stock</text>
+<text x="1218" y="338" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="12" fill="#1A1A1A">fact_registo_stock</text>
+<text x="1218" y="360" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="10.5" fill="#5A6472">entra no centro</text>
+<text x="1218" y="381" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="11" fill="#5A6472">123 295 linhas</text>
+<line x1="1307.5" y1="288" x2="1307.5" y2="230" stroke="#8C1D18" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#seta)"/>
+<text x="40" y="454" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="600" fill="#1A1A1A">Dimensoes conformes</text>
+<rect x="40" y="472" width="205" height="38" rx="7" fill="#F2F9F5" stroke="#1C6B4A" stroke-width="1.6"/>
+<text x="53" y="496" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="12" fill="#1A1A1A">dim_data</text>
+<rect x="273" y="472" width="205" height="38" rx="7" fill="#F2F9F5" stroke="#1C6B4A" stroke-width="1.6"/>
+<text x="286" y="496" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="12" fill="#1A1A1A">dim_hora</text>
+<rect x="506" y="472" width="205" height="38" rx="7" fill="#F2F9F5" stroke="#1C6B4A" stroke-width="1.6"/>
+<text x="519" y="496" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="12" fill="#1A1A1A">dim_tipo_produto</text>
+<rect x="739" y="472" width="205" height="38" rx="7" fill="#F2F9F5" stroke="#1C6B4A" stroke-width="1.6"/>
+<text x="752" y="496" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="12" fill="#1A1A1A">dim_grupo_sanguineo</text>
+<rect x="972" y="472" width="205" height="38" rx="7" fill="#F2F9F5" stroke="#1C6B4A" stroke-width="1.6"/>
+<text x="985" y="496" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="12" fill="#1A1A1A">dim_ponto_recolha</text>
+<rect x="1205" y="472" width="205" height="38" rx="7" fill="#F2F9F5" stroke="#1C6B4A" stroke-width="1.6"/>
+<text x="1218" y="496" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="12" fill="#1A1A1A">dim_local</text>
+<text x="40" y="552" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="600" fill="#1A1A1A">Dimensoes locais desta cadeia</text>
+<rect x="40" y="566" width="205" height="40" rx="7" fill="#F4F7FB" stroke="#1F3A5F" stroke-width="1.6"/>
+<text x="53" y="584" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="11.5" fill="#1A1A1A">dim_teste</text>
+<text x="53" y="599" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="10.5" fill="#5A6472">analise</text>
+<rect x="273" y="566" width="205" height="40" rx="7" fill="#F4F7FB" stroke="#1F3A5F" stroke-width="1.6"/>
+<text x="286" y="584" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="11.5" fill="#1A1A1A">dim_estado_unidade</text>
+<text x="286" y="599" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="10.5" fill="#5A6472">embalagem</text>
+<rect x="506" y="566" width="205" height="40" rx="7" fill="#F4F7FB" stroke="#1F3A5F" stroke-width="1.6"/>
+<text x="519" y="584" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="11.5" fill="#1A1A1A">dim_conformidade</text>
+<text x="519" y="599" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="10.5" fill="#5A6472">chegada</text>
+<rect x="739" y="566" width="205" height="40" rx="7" fill="#F4F7FB" stroke="#1F3A5F" stroke-width="1.6"/>
+<text x="752" y="584" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="11.5" fill="#1A1A1A">dim_profissional</text>
+<text x="752" y="599" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="10.5" fill="#5A6472">analise</text>
+<text x="40" y="648" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="12" fill="#8C1D18">Os passos 1 e 5 nao tem instante nas fontes: sao derivados. Ver os pressupostos na documentacao.</text>
+</svg>
