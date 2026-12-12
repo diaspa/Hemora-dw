@@ -1,7 +1,7 @@
 """Gera a carga inicial dos 4 sistemas operacionais do Hemora (2025-01-01 a 2026-11-30).
 
 Como correr, na pasta Hemora-dw:
-    python gerador/gerar_historico.py
+    python scripts/gerador/gerar_historico.py
 
 Escreve dados/fontes/<sistema>/<tabela>.csv e imprime um resumo para conferir os números.
 A semente é fixa (parametros.SEMENTE): correr duas vezes dá exatamente os mesmos ficheiros.
