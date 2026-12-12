@@ -55,9 +55,9 @@ CREATE TABLE IF NOT EXISTS gold.fact_processamento_produto (
 
     -- tempos entre marcos; vazios quando o marco não se aplica
     horas_colheita_chegada  NUMERIC(6,1),
-    horas_chegada_analise   NUMERIC(6,1),
-    horas_analise_producao  NUMERIC(6,1),
-    horas_producao_liberacao NUMERIC(6,1),
+    horas_chegada_producao  NUMERIC(6,1),
+    horas_producao_analise  NUMERIC(6,1),
+    horas_analise_liberacao NUMERIC(6,1),
     horas_liberacao_stock   NUMERIC(6,1),
     horas_colheita_stock    NUMERIC(8,1)         -- tempo total da cadeia
 );

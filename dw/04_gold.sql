@@ -148,13 +148,18 @@ CREATE TABLE gold.dim_local (
     sk_local    INT PRIMARY KEY,
     nome        VARCHAR(100) NOT NULL UNIQUE,
     tipo_local  VARCHAR(15) NOT NULL,
-    localidade  VARCHAR(100) NOT NULL
+    localidade  VARCHAR(100) NOT NULL,
+    data_inicio DATE NOT NULL,
+    data_fim    DATE,
+    is_current  INT NOT NULL CHECK (is_current IN (0, 1))
 );
 
-INSERT INTO gold.dim_local VALUES (0, 'Não aplicável', 'não aplicável', 'Não aplicável');
+INSERT INTO gold.dim_local VALUES
+    (0, 'Não aplicável', 'não aplicável', 'Não aplicável', '1900-01-01', NULL, 1);
 
 INSERT INTO gold.dim_local
-SELECT row_number() OVER (ORDER BY tipo_local, nome), nome, tipo_local, localidade
+SELECT row_number() OVER (ORDER BY tipo_local, nome), nome, tipo_local, localidade,
+       DATE '2024-01-01', NULL, 1
 FROM (
     SELECT c.nome, 'stock central' AS tipo_local, c.concelho AS localidade
     FROM silver.sgi_centros c
@@ -172,12 +177,16 @@ CREATE TABLE gold.dim_ponto_recolha (
     tipo              VARCHAR(10) NOT NULL,
     concelho          VARCHAR(60) NOT NULL,
     distrito          VARCHAR(30) NOT NULL,
-    regiao            VARCHAR(40) NOT NULL
+    regiao            VARCHAR(40) NOT NULL,
+    data_inicio       DATE NOT NULL,
+    data_fim          DATE,
+    is_current        INT NOT NULL CHECK (is_current IN (0, 1))
 );
 
 -- Linha 0: a unidade nao vem de um posto so (as pools de plaquetas).
 INSERT INTO gold.dim_ponto_recolha VALUES
-    (0, 'Não aplicável', 'n/a', 'Não aplicável', 'Não aplicável', 'Não aplicável');
+    (0, 'Não aplicável', 'n/a', 'Não aplicável', 'Não aplicável', 'Não aplicável',
+     '1900-01-01', NULL, 1);
 
 INSERT INTO gold.dim_ponto_recolha
 SELECT p.id_posto,
@@ -185,48 +194,86 @@ SELECT p.id_posto,
        CASE p.tipo WHEN 'FIXO' THEN 'fixo' ELSE 'móvel' END,
        c.nome,
        c.distrito,
-       c.regiao
+       c.regiao,
+       p.created_at::date,
+       NULL,
+       1
 FROM silver.sgdd_postos_colheita p
 JOIN silver.sgdd_concelhos c ON c.cod_concelho = p.cod_concelho;
 
 
--- Dador, com historico (SCD2). A chave e o proprio id_dador, que comeca em
--- 100001, por isso nao choca com a linha 0 "Desconhecido".
+-- Dador: SCD tipo 2. Uma linha por VERSAO do dador, nao uma por pessoa.
+-- Quando um atributo tipo 2 muda, a versao antiga fecha com data_fim e
+-- is_current = 0, e abre-se uma nova com is_current = 1.
+--   tipo 2 (guarda historico): concelho, distrito, regiao, estado_elegibilidade
+--   tipo 1 (sobrepoe-se):      tudo o resto, como o telefone, que nem entra na Gold
+-- A validade e ao dia. Uma mudanca a meio do dia vale para o dia inteiro:
+-- um dador suspenso as 12:12 ja aparece suspenso no check-in das 10:00
+-- desse mesmo dia. Para distinguir isso era preciso guardar a hora.
+-- A chave nao pode ser o id_dador, que agora se repete: e um numero novo por
+-- versao, e o id_dador fica ao lado, no cod_dador, como chave de negocio.
 CREATE TABLE gold.dim_dador (
-    sk_dador         INT PRIMARY KEY,
-    cod_dador        VARCHAR(20) NOT NULL,
-    data_nascimento  DATE,
-    sexo             CHAR(1),
-    grupo_sanguineo  VARCHAR(3),
-    grupo_abo        VARCHAR(2),
-    fator_rh         CHAR(1),
-    concelho         VARCHAR(60),
-    distrito         VARCHAR(30),
-    regiao           VARCHAR(40),
-    data_inicio      DATE NOT NULL,
-    data_fim         DATE
+    sk_dador              INT PRIMARY KEY,
+    cod_dador             VARCHAR(20) NOT NULL,
+    data_nascimento       DATE,
+    sexo                  CHAR(1),
+    grupo_sanguineo       VARCHAR(3),
+    grupo_abo             VARCHAR(2),
+    fator_rh              CHAR(1),
+    concelho              VARCHAR(60),
+    distrito              VARCHAR(30),
+    regiao                VARCHAR(40),
+    estado_elegibilidade  VARCHAR(20),
+    data_inicio           DATE NOT NULL,
+    data_fim              DATE,
+    is_current            INT NOT NULL CHECK (is_current IN (0, 1))
 );
 
 INSERT INTO gold.dim_dador VALUES
     (0, 'DESCONHECIDO', NULL, NULL, NULL, NULL, NULL,
-     'Desconhecido', 'Desconhecido', 'Desconhecido', '1900-01-01', NULL);
+     'Desconhecido', 'Desconhecido', 'Desconhecido', 'Desconhecido',
+     '1900-01-01', NULL, 1);
 
 INSERT INTO gold.dim_dador
-SELECT d.id_dador,
-       d.id_dador::text,
-       d.data_nascimento,
-       d.sexo,
-       d.grupo_sanguineo,
-       left(d.grupo_sanguineo, length(d.grupo_sanguineo) - 1),
-       right(d.grupo_sanguineo, 1),
-       c.nome,
-       c.distrito,
-       c.regiao,
-       d.data_registo,
-       NULL
-FROM silver.sgdd_dadores d
-LEFT JOIN silver.sgdd_concelhos c ON c.cod_concelho = d.cod_concelho
-WHERE d._valido_ate IS NULL;   -- so a versao atual
+WITH versoes AS (
+    SELECT d.id_dador, d.data_nascimento, d.sexo, d.grupo_sanguineo,
+           c.nome AS concelho, c.distrito, c.regiao,
+           d.estado_elegibilidade, d.data_registo, d._valido_de, d.updated_at,
+           coalesce(c.nome, '?') || '|' || coalesce(d.estado_elegibilidade, '?') AS atual,
+           lag(coalesce(c.nome, '?') || '|' || coalesce(d.estado_elegibilidade, '?'))
+               OVER (PARTITION BY d.id_dador ORDER BY d._valido_de) AS anterior
+    FROM silver.sgdd_dadores d
+    LEFT JOIN silver.sgdd_concelhos c ON c.cod_concelho = d.cod_concelho
+),
+mudancas AS (
+    -- a Silver guarda todas as mudancas; aqui ficam so as que mexem
+    -- num atributo tipo 2. As outras sobrepoem-se e nao criam versao.
+    SELECT * FROM versoes WHERE anterior IS NULL OR anterior <> atual
+),
+fechadas AS (
+    SELECT m.*,
+           -- a versao seguinte comeca no dia em que a mudanca aconteceu na
+           -- fonte (updated_at), nao no dia em que a extracao a descobriu
+           lead(m.updated_at) OVER (PARTITION BY m.id_dador ORDER BY m._valido_de) AS proxima
+    FROM mudancas m
+)
+SELECT row_number() OVER (ORDER BY id_dador, _valido_de),
+       id_dador::text,
+       data_nascimento,
+       sexo,
+       grupo_sanguineo,
+       left(grupo_sanguineo, length(grupo_sanguineo) - 1),
+       right(grupo_sanguineo, 1),
+       concelho,
+       distrito,
+       regiao,
+       estado_elegibilidade,
+       -- a primeira versao vale desde que o dador se registou, senao os
+       -- factos antigos nao encontravam versao nenhuma
+       CASE WHEN anterior IS NULL THEN data_registo ELSE updated_at::date END,
+       (proxima - interval '1 day')::date,
+       CASE WHEN proxima IS NULL THEN 1 ELSE 0 END
+FROM fechadas;
 
 
 -- ============================================================
@@ -346,13 +393,17 @@ CREATE TABLE gold.fact_check_in (
 INSERT INTO gold.fact_check_in
 SELECT to_char(a.data_hora_chegada, 'YYYYMMDD')::int,
        extract(hour from a.data_hora_chegada)::int,
-       a.id_dador,
+       coalesce(dd.sk_dador, 0),
        s.id_posto,
        a.id_atendimento,
        a.id_sessao,
        1
 FROM silver.sgdd_atendimentos a
-JOIN silver.sgdd_sessoes_colheita s ON s.id_sessao = a.id_sessao;
+JOIN silver.sgdd_sessoes_colheita s ON s.id_sessao = a.id_sessao
+-- a versao do dador que estava em vigor no dia em que o facto aconteceu
+LEFT JOIN gold.dim_dador dd ON dd.cod_dador = a.id_dador::text
+                           AND a.data_hora_chegada::date BETWEEN dd.data_inicio
+                                        AND coalesce(dd.data_fim, DATE '9999-12-31');
 
 
 -- Detalhe 2: triagem. Grao: a avaliacao clinica de um atendimento.
@@ -377,7 +428,7 @@ CREATE TABLE gold.fact_triagem (
 INSERT INTO gold.fact_triagem
 SELECT to_char(t.data_hora_triagem, 'YYYYMMDD')::int,
        extract(hour from t.data_hora_triagem)::int,
-       a.id_dador,
+       coalesce(dd.sk_dador, 0),
        s.id_posto,
        pr.sk_profissional,
        rt.sk_resultado_triagem,
@@ -394,7 +445,10 @@ JOIN silver.sgdd_atendimentos a      ON a.id_atendimento = t.id_atendimento
 JOIN silver.sgdd_sessoes_colheita s  ON s.id_sessao = a.id_sessao
 JOIN gold.dim_profissional pr        ON pr.cod_profissional = t.cod_medico
 JOIN gold.dim_resultado_triagem rt   ON rt.apto = t.apto
-                                    AND rt.motivo_inaptidao = coalesce(t.motivo_inaptidao, 'Não aplicável');
+                                    AND rt.motivo_inaptidao = coalesce(t.motivo_inaptidao, 'Não aplicável')
+LEFT JOIN gold.dim_dador dd ON dd.cod_dador = a.id_dador::text
+                           AND t.data_hora_triagem::date BETWEEN dd.data_inicio
+                                        AND coalesce(dd.data_fim, DATE '9999-12-31');
 
 
 -- Detalhe 3: colheita. Grao: uma dadiva. So existe linha se houve colheita.
@@ -417,7 +471,7 @@ CREATE TABLE gold.fact_colheita (
 INSERT INTO gold.fact_colheita
 SELECT to_char(v.data_hora_inicio, 'YYYYMMDD')::int,
        extract(hour from v.data_hora_inicio)::int,
-       a.id_dador,
+       coalesce(dd.sk_dador, 0),
        g.sk_grupo_sanguineo,
        s.id_posto,
        CASE WHEN v.completa THEN 1 ELSE 2 END,
@@ -432,7 +486,10 @@ FROM silver.sgdd_dadivas v
 JOIN silver.sgdd_atendimentos a     ON a.id_atendimento = v.id_atendimento
 JOIN silver.sgdd_sessoes_colheita s ON s.id_sessao = a.id_sessao
 JOIN silver.sgdd_dadores d          ON d.id_dador = a.id_dador AND d._valido_ate IS NULL
-JOIN gold.dim_grupo_sanguineo g     ON g.grupo = d.grupo_sanguineo;
+JOIN gold.dim_grupo_sanguineo g     ON g.grupo = d.grupo_sanguineo
+LEFT JOIN gold.dim_dador dd ON dd.cod_dador = a.id_dador::text
+                           AND v.data_hora_inicio::date BETWEEN dd.data_inicio
+                                        AND coalesce(dd.data_fim, DATE '9999-12-31');
 
 
 -- Detalhe 4: check-out. Grao: a saida do dador.
@@ -452,7 +509,7 @@ CREATE TABLE gold.fact_check_out (
 INSERT INTO gold.fact_check_out
 SELECT to_char(saida, 'YYYYMMDD')::int,
        extract(hour from saida)::int,
-       id_dador,
+       coalesce(dd.sk_dador, 0),
        id_posto,
        CASE resultado WHEN 'COMPLETA' THEN 1 WHEN 'INCOMPLETA' THEN 2 ELSE 3 END,
        id_atendimento,
@@ -468,7 +525,10 @@ FROM (
     JOIN silver.sgdd_sessoes_colheita s ON s.id_sessao = a.id_sessao
     JOIN silver.sgdd_triagens t         ON t.id_atendimento = a.id_atendimento
     LEFT JOIN silver.sgdd_dadivas v     ON v.id_atendimento = a.id_atendimento
-) AS visitas;
+) AS visitas
+LEFT JOIN gold.dim_dador dd ON dd.cod_dador = visitas.id_dador::text
+                           AND visitas.data_hora_chegada::date BETWEEN dd.data_inicio
+                                        AND coalesce(dd.data_fim, DATE '9999-12-31');
 
 
 -- Detalhe 5: suspensao do dador. Grao: uma suspensao.
@@ -488,7 +548,7 @@ CREATE TABLE gold.fact_suspensao (
 INSERT INTO gold.fact_suspensao
 SELECT to_char(x.data_inicio, 'YYYYMMDD')::int,
        coalesce(to_char(x.data_fim, 'YYYYMMDD')::int, 0),
-       x.id_dador,
+       coalesce(dd.sk_dador, 0),
        ms.sk_motivo_suspensao,
        x.id_suspensao,
        x.id_atendimento,
@@ -497,7 +557,10 @@ SELECT to_char(x.data_inicio, 'YYYYMMDD')::int,
        x.data_fim - x.data_inicio
 FROM silver.sgdd_suspensoes x
 JOIN gold.dim_motivo_suspensao ms ON ms.tipo = x.tipo
-                                 AND ms.motivo = coalesce(x.motivo, 'Não indicado');
+                                 AND ms.motivo = coalesce(x.motivo, 'Não indicado')
+LEFT JOIN gold.dim_dador dd ON dd.cod_dador = x.id_dador::text
+                           AND x.data_inicio BETWEEN dd.data_inicio
+                                        AND coalesce(dd.data_fim, DATE '9999-12-31');
 
 
 -- Tabela principal da cadeia 1. Grao: a visita completa de um dador.
@@ -870,9 +933,9 @@ CREATE TABLE gold.fact_processamento_produto (
     dias_validade             SMALLINT NOT NULL,
     -- tempos entre marcos; vazios nas pools, que tem quatro origens
     horas_colheita_chegada    NUMERIC(6,1),
-    horas_chegada_analise     NUMERIC(6,1),
-    horas_analise_producao    NUMERIC(6,1),
-    horas_producao_liberacao  NUMERIC(6,1),
+    horas_chegada_producao    NUMERIC(6,1),
+    horas_producao_analise    NUMERIC(6,1),
+    horas_analise_liberacao   NUMERIC(6,1),
     horas_liberacao_stock     NUMERIC(6,1),
     horas_colheita_stock      NUMERIC(8,1)
 );
@@ -905,9 +968,11 @@ SELECT rp.sk_data_colheita,
        rp.dadivas_origem,
        rp.dias_validade,
        en.horas_desde_colheita + ch.horas_transporte,
-       an.horas_desde_chegada,
-       rp.horas_desde_chegada - an.horas_desde_chegada,
-       em.horas_em_quarentena,
+       -- as etapas pela ordem real: o saco chega, e repartido em componentes,
+       -- so depois sai o resultado da analise, e ai e liberado para stock
+       rp.horas_desde_chegada,
+       an.horas_desde_chegada - rp.horas_desde_chegada,
+       rp.horas_desde_chegada + em.horas_em_quarentena - an.horas_desde_chegada,
        rs.horas_desde_producao - em.horas_em_quarentena,
        en.horas_desde_colheita + ch.horas_transporte + rp.horas_desde_chegada + rs.horas_desde_producao
 FROM gold.fact_reparticao rp
@@ -1363,23 +1428,37 @@ saidas_do_dia AS (
     WHERE m.tipo_movimento IN ('EXPEDICAO', 'EXPIRACAO')
     GROUP BY 1, 2, 3, 4, 5
 )
-SELECT to_char(s.dia, 'YYYYMMDD')::int,
-       to_char(s.data_validade, 'YYYYMMDD')::int,
+-- O grao e todo o conjunto que teve stock OU teve movimento nesse dia.
+-- Se partissemos so do stock, perdiamos as expiracoes: uma unidade expira no
+-- proprio dia da validade, e nesse dia ja nao ha stock com essa validade,
+-- por isso a linha nao existia e a expiracao desaparecia.
+, chaves AS (
+    SELECT dia, data_validade, cod_componente, grupo_sanguineo, centro FROM stock
+    UNION
+    SELECT dia, data_validade, cod_componente, grupo_sanguineo, centro FROM saidas_do_dia
+)
+SELECT to_char(k.dia, 'YYYYMMDD')::int,
+       to_char(k.data_validade, 'YYYYMMDD')::int,
        tp.sk_tipo_produto,
        g.sk_grupo_sanguineo,
        l.sk_local,
-       s.sacos,
+       coalesce(s.sacos, 0),
        coalesce(x.expedidos, 0),
        coalesce(x.expirados, 0)
-FROM stock s
-JOIN gold.dim_tipo_produto tp   ON tp.cod_componente = s.cod_componente
-JOIN gold.dim_grupo_sanguineo g ON g.grupo = s.grupo_sanguineo
-JOIN gold.dim_local l           ON l.nome = s.centro
-LEFT JOIN saidas_do_dia x ON x.dia = s.dia
-                         AND x.data_validade = s.data_validade
-                         AND x.cod_componente = s.cod_componente
-                         AND x.grupo_sanguineo = s.grupo_sanguineo
-                         AND x.centro = s.centro;
+FROM chaves k
+LEFT JOIN stock s ON s.dia = k.dia
+                 AND s.data_validade = k.data_validade
+                 AND s.cod_componente = k.cod_componente
+                 AND s.grupo_sanguineo = k.grupo_sanguineo
+                 AND s.centro = k.centro
+LEFT JOIN saidas_do_dia x ON x.dia = k.dia
+                         AND x.data_validade = k.data_validade
+                         AND x.cod_componente = k.cod_componente
+                         AND x.grupo_sanguineo = k.grupo_sanguineo
+                         AND x.centro = k.centro
+JOIN gold.dim_tipo_produto tp   ON tp.cod_componente = k.cod_componente
+JOIN gold.dim_grupo_sanguineo g ON g.grupo = k.grupo_sanguineo
+JOIN gold.dim_local l           ON l.nome = k.centro;
 
 
 -- Cobertura mensal. Grao: um mes, por produto e grupo.
