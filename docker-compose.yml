@@ -66,7 +66,7 @@ services:
       - ./dw:/docker-entrypoint-initdb.d
 
   extracao:
-    build: ./extracao
+    build: ./scripts/extracao
     environment:
       DB_USER: shut
       DB_PASSWORD: 134679

@@ -7,7 +7,7 @@ from pathlib import Path
 
 import pandas as pd
 
-PASTA = Path(__file__).resolve().parent.parent / "dados" / "fontes"
+PASTA = Path(__file__).resolve().parent.parent.parent / "dados" / "fontes"
 
 
 def ler(sistema, tabela):

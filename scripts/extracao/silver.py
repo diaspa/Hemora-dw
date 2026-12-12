@@ -4,7 +4,7 @@ Para cada tabela da Bronze cria uma tabela com o mesmo nome no schema silver. Ca
 Silver tem as colunas da Bronze mais seis colunas técnicas, que guardam o histórico das alterações.
 
 Esta primeira parte só define a chave de negócio de cada tabela. As chaves vêm do
-docs/silver-convencoes.md (secção 7).
+documentos de apoio/docs/silver-convencoes.md (secção 7).
 
 Corre com:
     docker compose run --rm --build extracao python silver.py

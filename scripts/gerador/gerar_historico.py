@@ -27,7 +27,7 @@ import parametros as P  # noqa: E402
 import referencias as R  # noqa: E402
 
 rng = np.random.default_rng(P.SEMENTE)
-PASTA_SAIDA = Path(__file__).resolve().parent.parent / "dados" / "fontes"
+PASTA_SAIDA = Path(__file__).resolve().parent.parent.parent / "dados" / "fontes"
 DIAS = [P.DATA_INICIO + timedelta(days=i) for i in range((P.DATA_FIM - P.DATA_INICIO).days + 1)]
 ORD_FIM = P.DATA_FIM.toordinal()
 # Momento da fotografia das fontes: nada do que acontece depois disto pode existir nos dados.
