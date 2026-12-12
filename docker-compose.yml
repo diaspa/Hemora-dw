@@ -64,6 +64,11 @@ services:
     volumes:
       - dw_data:/var/lib/postgresql
       - ./dw:/docker-entrypoint-initdb.d
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U shut -d dw"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
 
   extracao:
     build: ./scripts/extracao
@@ -77,6 +82,21 @@ services:
       - sgph
       - dw
     profiles: ["pipeline"]
+
+  metabase:
+    image: metabase/metabase:latest
+    environment:
+      MB_DB_TYPE: postgres
+      MB_DB_HOST: dw
+      MB_DB_PORT: 5432
+      MB_DB_DBNAME: metabase
+      MB_DB_USER: shut
+      MB_DB_PASS: 134679
+    ports:
+      - "3000:3000"
+    depends_on:
+      dw:
+        condition: service_healthy
 
 volumes:
   doadores_system_data:
