@@ -178,8 +178,10 @@ D_HORA = {"nome": "dim_hora", "conforme": True, "cols": [
     ("PK", "sk_hora"), ("", "hora_label"), ("", "periodo_dia")]}
 D_DADOR = {"nome": "dim_dador  (SCD2)", "conforme": True, "cols": [
     ("PK", "sk_dador"), ("BK", "cod_dador"), ("", "data_nascimento"), ("", "sexo"),
-    ("", "grupo_sanguineo  (tipo 0)"), ("", "concelho   (tipo 2)"), ("", "distrito"),
-    ("", "regiao"), ("", "data_inicio"), ("", "data_fim")]}
+    ("", "grupo_sanguineo  (tipo 0)"), ("", "grupo_abo"), ("", "fator_rh"),
+    ("", "concelho   (tipo 2)"), ("", "distrito   (tipo 2)"), ("", "regiao   (tipo 2)"),
+    ("", "estado_elegibilidade   (tipo 2)"), ("", "data_inicio"), ("", "data_fim"),
+    ("", "is_current")]}
 D_GRUPO = {"nome": "dim_grupo_sanguineo", "conforme": True, "cols": [
     ("PK", "sk_grupo_sanguineo"), ("", "grupo"), ("", "grupo_abo"), ("", "fator_rh")]}
 D_PONTO = {"nome": "dim_ponto_recolha", "conforme": True, "cols": [
@@ -208,7 +210,7 @@ def papel(d, texto):
 STARS = [
  {"id": "cadeia-dadiva/principal",
   "titulo": "Tabela principal  -  fact_dadiva  (snapshot acumulado)",
-  "fact": "fact_dadiva", "tipo": "snapshot acumulado  |  construida a partir dos 6 factos de detalhe",
+  "fact": "fact_dadiva", "tipo": "snapshot acumulado  |  construida a partir dos 5 factos de detalhe",
   "grao": "a visita completa de um dador a uma sessao, do check-in ao check-out  (66 775 linhas)",
   "origem": "nao le das fontes: une os factos de detalhe pelo num_atendimento",
   "dims": [papel(D_DATA, "entra 5 vezes: chegada, triagem, colheita, saida, rececao"),
