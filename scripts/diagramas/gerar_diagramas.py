@@ -14,6 +14,8 @@ COR_DIM_H  = "#1F3A5F"      # azul escuro: dimensao
 COR_DIM_B  = "#F4F7FB"
 COR_CONF_H = "#1C6B4A"      # verde: dimensao conforme (partilhada)
 COR_CONF_B = "#F2F9F5"
+COR_AGG_H  = "#7A5C12"      # dourado escuro: tabela agregada
+COR_AGG_B  = "#FBF6E8"
 COR_LINHA  = "#8A94A6"
 COR_TXT    = "#1A1A1A"
 FONTE = "Segoe UI, Calibri, Helvetica, Arial, sans-serif"
@@ -70,8 +72,9 @@ def desenha_star(star, caminho):
     h_esq, h_dir = altura_col(esq), altura_col(dir_)
     sub_f = 17
     h_fact = TITULO_H + sub_f + len(star["cols"]) * LINHA_H + PAD
-    TOPO = 86
-    H = TOPO + max(h_esq, h_dir, h_fact) + 50
+    agrega = star.get("agrega")
+    TOPO = 178 if agrega else 86
+    H = TOPO + max(h_esq, h_dir, h_fact) + (84 if agrega else 50)
     W = 40 + LARG_D + 70 + LARG_F + 70 + LARG_D + 40
 
     fx = 40 + LARG_D + 70
@@ -102,8 +105,9 @@ def desenha_star(star, caminho):
     coluna(esq, 40, h_esq, "e")
     coluna(dir_, 40 + LARG_D + 70 + LARG_F + 70, h_dir, "d")
 
-    svg_f, _ = caixa(fx, fy, LARG_F, star["fact"], star["tipo"],
-                     star["cols"], COR_FACT_H, COR_FACT_B)
+    svg_f, _ = caixa(fx, fy, LARG_F, star["fact"], star["tipo"], star["cols"],
+                     COR_AGG_H if agrega else COR_FACT_H,
+                     COR_AGG_B if agrega else COR_FACT_B)
 
     out = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H:.0f}" '
            f'viewBox="0 0 {W} {H:.0f}">',
@@ -114,6 +118,34 @@ def desenha_star(star, caminho):
            f'Grao: {esc(star["grao"])}</text>',
            f'<text x="40" y="75" font-family="{FONTE}" font-size="12.5" fill="#5A6472">'
            f'Origem: {esc(star["origem"])}</text>']
+    if agrega:
+        lw, gap_a = 236, 26
+        total = len(agrega) * lw + (len(agrega) - 1) * gap_a
+        ax0 = fx + LARG_F / 2 - total / 2
+        destino_y = fy
+        pousa = [0.28, 0.72]
+        fundo_o = 96
+        for i, (nome_o, grao_o, produz) in enumerate(agrega):
+            bx = ax0 + i * (lw + gap_a)
+            linhas_o = [(m, "da   " + c) for m, c in produz]
+            svg_o, h_o = caixa(bx, 96, lw, nome_o, grao_o, linhas_o, COR_FACT_H, COR_FACT_B)
+            out.append(svg_o)
+            fundo_o = max(fundo_o, 96 + h_o)
+            lx = fx + LARG_F * pousa[i % len(pousa)]
+            out.append(f'<line x1="{bx + lw/2:.1f}" y1="{96 + h_o}" '
+                       f'x2="{lx:.1f}" y2="{destino_y - 8:.1f}" '
+                       f'stroke="{COR_AGG_H}" stroke-width="1.8" '
+                       f'stroke-dasharray="6 4" marker-end="url(#seta_agg)"/>')
+        out.insert(2, f'<defs><marker id="seta_agg" viewBox="0 0 10 10" refX="9" refY="5" '
+                      f'markerWidth="7" markerHeight="7" orient="auto">'
+                      f'<path d="M0,0 L10,5 L0,10 z" fill="{COR_AGG_H}"/></marker></defs>')
+        my = (fundo_o + destino_y) / 2
+        out.append(f'<rect x="{fx + LARG_F/2 - 158:.1f}" y="{my - 13:.0f}" width="316" '
+                   f'height="26" rx="5" fill="#FFFFFF" stroke="{COR_AGG_H}" stroke-width="1.2"/>')
+        out.append(f'<text x="{fx + LARG_F/2:.1f}" y="{my + 4:.0f}" '
+                   f'text-anchor="middle" font-family="{FONTE}" font-size="11.5" '
+                   f'font-weight="700" fill="{COR_AGG_H}">'
+                   f'GROUP BY mes, produto e grupo   =   567 linhas</text>')
     out += linhas_svg
     out += corpo
     out.append(svg_f)
@@ -127,6 +159,11 @@ def desenha_star(star, caminho):
     out.append(f'<rect x="480" y="{leg_y-10}" width="11" height="11" fill="{COR_FACT_H}"/>')
     out.append(f'<text x="497" y="{leg_y}" font-family="{FONTE}" font-size="11" fill="#5A6472">'
                f'tabela de factos    FK chave estrangeira    DD dimensao degenerada    M medida</text>')
+    if agrega:
+        out.append(f'<rect x="40" y="{leg_y-30}" width="11" height="11" fill="{COR_AGG_H}"/>')
+        out.append(f'<text x="57" y="{leg_y-20}" font-family="{FONTE}" font-size="11" '
+                   f'fill="{COR_AGG_H}" font-weight="700">tabela AGREGADA: nao le a Silver, '
+                   f'resume linhas de outros factos da Gold e sobe o grao</text>')
     out.append('</svg>')
     os.makedirs(os.path.dirname(caminho), exist_ok=True)
     with open(caminho, "w", encoding="utf-8") as f:
@@ -523,9 +560,29 @@ def desenha_cadeia(caminho, titulo, subtitulo, principal, passos, conformes, loc
     print("escrito", caminho)
 
 
+
+# A unica tabela AGREGADA do armazem. Nao pertence a nenhuma cadeia: cruza duas.
+# Nao le a Silver, le a propria Gold, e sobe o grao de unidade para mes.
+STARS_AGREGADA = [{
+  "id": "agregada/cobertura-mensal",
+  "titulo": "Agregada  -  Cobertura mensal  (oferta contra procura)",
+  "fact": "fact_cobertura_mensal",
+  "tipo": "AGREGADA  |  GROUP BY mes, produto e grupo  |  medidas ADITIVAS",
+  "grao": "um mes, um produto e um grupo sanguineo   (567 linhas, 26 meses)",
+  "origem": "gold.fact_processamento_produto e gold.fact_pedido_hospital   (NAO le a Silver)",
+  "agrega": [("fact_processamento_produto", "grao: uma unidade   (125 019 linhas)",
+              [("count", "unidades_aprovadas"), ("count", "unidades_rejeitadas")]),
+             ("fact_pedido_hospital", "grao: uma linha de pedido   (45 552 linhas)",
+              [("sum", "qtd_pedida")])],
+  "dims": [papel(D_DATA, "papel: primeiro dia do mes"), D_TPROD, D_GRUPO],
+  "cols": [("FK", "sk_data"), ("FK", "sk_tipo_produto"), ("FK", "sk_grupo_sanguineo"),
+           ("M", "unidades_aprovadas"), ("M", "unidades_rejeitadas"),
+           ("M", "qtd_pedida")]}]
+
+
 if __name__ == "__main__":
     os.makedirs(SAIDA, exist_ok=True)
-    for s in STARS + STARS_PRODUTO + STARS_PEDIDO:
+    for s in STARS + STARS_PRODUTO + STARS_PEDIDO + STARS_AGREGADA:
         desenha_star(s, os.path.join(SAIDA, s["id"] + ".svg"))
 
     desenha_cadeia(

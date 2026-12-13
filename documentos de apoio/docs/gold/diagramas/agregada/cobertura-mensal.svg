@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1086" height="584" viewBox="0 0 1086 584">
+<rect width="1086" height="584" fill="#FFFFFF"/>
+<defs><marker id="seta_agg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7A5C12"/></marker></defs>
+<text x="40" y="36" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="19" font-weight="700" fill="#1A1A1A">Agregada  -  Cobertura mensal  (oferta contra procura)</text>
+<text x="40" y="58" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="12.5" fill="#5A6472">Grao: um mes, um produto e um grupo sanguineo   (567 linhas, 26 meses)</text>
+<text x="40" y="75" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="12.5" fill="#5A6472">Origem: gold.fact_processamento_produto e gold.fact_pedido_hospital   (NAO le a Silver)</text>
+<rect x="294.0" y="96" width="236" height="92" rx="7" fill="#FDF4F3" stroke="#8C1D18" stroke-width="1.6"/>
+<path d="M294.0 124 v-21 a7,7 0 0 1 7,-7 h222 a7,7 0 0 1 7,7 v21 z" fill="#8C1D18"/>
+<text x="305.0" y="115" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="600" fill="#FFFFFF">fact_processamento_produto</text>
+<text x="305.0" y="137" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="10.5" font-style="italic" fill="#5A6472">grao: uma unidade   (125 019 linhas)</text>
+<text x="305.0" y="155" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#8C1D18">count</text>
+<text x="338.0" y="155" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="11.5" fill="#1A1A1A">da   unidades_aprovadas</text>
+<text x="305.0" y="174" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#8C1D18">count</text>
+<text x="338.0" y="174" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="11.5" fill="#1A1A1A">da   unidades_rejeitadas</text>
+<line x1="412.0" y1="188" x2="470.4" y2="247.0" stroke="#7A5C12" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#seta_agg)"/>
+<rect x="556.0" y="96" width="236" height="73" rx="7" fill="#FDF4F3" stroke="#8C1D18" stroke-width="1.6"/>
+<path d="M556.0 124 v-21 a7,7 0 0 1 7,-7 h222 a7,7 0 0 1 7,7 v21 z" fill="#8C1D18"/>
+<text x="567.0" y="115" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="600" fill="#FFFFFF">fact_pedido_hospital</text>
+<text x="567.0" y="137" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="10.5" font-style="italic" fill="#5A6472">grao: uma linha de pedido   (45 552 linhas)</text>
+<text x="567.0" y="155" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#8C1D18">sum</text>
+<text x="600.0" y="155" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="11.5" fill="#1A1A1A">da   qtd_pedida</text>
+<line x1="674.0" y1="169" x2="615.6" y2="247.0" stroke="#7A5C12" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#seta_agg)"/>
+<rect x="385.0" y="208" width="316" height="26" rx="5" fill="#FFFFFF" stroke="#7A5C12" stroke-width="1.2"/>
+<text x="543.0" y="226" text-anchor="middle" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#7A5C12">GROUP BY mes, produto e grupo   =   567 linhas</text>
+<line x1="308" y1="271.5" x2="378" y2="311.0" stroke="#8A94A6" stroke-width="1.4"/>
+<circle cx="378" cy="311.0" r="3.2" fill="#8A94A6"/>
+<line x1="308" y1="443.5" x2="378" y2="367.0" stroke="#8A94A6" stroke-width="1.4"/>
+<circle cx="378" cy="367.0" r="3.2" fill="#8A94A6"/>
+<line x1="778" y1="339.0" x2="708" y2="339.0" stroke="#8A94A6" stroke-width="1.4"/>
+<circle cx="708" cy="339.0" r="3.2" fill="#8A94A6"/>
+<rect x="40" y="178.0" width="268" height="187" rx="7" fill="#F2F9F5" stroke="#1C6B4A" stroke-width="1.6"/>
+<path d="M40 206.0 v-21 a7,7 0 0 1 7,-7 h254 a7,7 0 0 1 7,7 v21 z" fill="#1C6B4A"/>
+<text x="51" y="197.0" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="600" fill="#FFFFFF">dim_data</text>
+<text x="51" y="219.0" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="10.5" font-style="italic" fill="#5A6472">papel: primeiro dia do mes</text>
+<text x="51" y="237.0" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#1C6B4A">PK</text>
+<text x="84" y="237.0" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="11.5" fill="#1A1A1A">sk_data</text>
+<text x="84" y="256.0" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="11.5" fill="#1A1A1A">data</text>
+<text x="84" y="275.0" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="11.5" fill="#1A1A1A">dia</text>
+<text x="84" y="294.0" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="11.5" fill="#1A1A1A">dia_semana</text>
+<text x="84" y="313.0" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="11.5" fill="#1A1A1A">mes</text>
+<text x="84" y="332.0" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="11.5" fill="#1A1A1A">ano</text>
+<text x="84" y="351.0" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="11.5" fill="#1A1A1A">fim_semana</text>
+<rect x="40" y="387.0" width="268" height="113" rx="7" fill="#F2F9F5" stroke="#1C6B4A" stroke-width="1.6"/>
+<path d="M40 415.0 v-21 a7,7 0 0 1 7,-7 h254 a7,7 0 0 1 7,7 v21 z" fill="#1C6B4A"/>
+<text x="51" y="406.0" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="600" fill="#FFFFFF">dim_tipo_produto</text>
+<text x="51" y="429.0" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#1C6B4A">PK</text>
+<text x="84" y="429.0" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="11.5" fill="#1A1A1A">sk_tipo_produto</text>
+<text x="51" y="448.0" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#1C6B4A">BK</text>
+<text x="84" y="448.0" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="11.5" fill="#1A1A1A">cod_componente</text>
+<text x="84" y="467.0" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="11.5" fill="#1A1A1A">tipo_produto</text>
+<text x="84" y="486.0" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="11.5" fill="#1A1A1A">categoria</text>
+<rect x="778" y="282.5" width="268" height="113" rx="7" fill="#F2F9F5" stroke="#1C6B4A" stroke-width="1.6"/>
+<path d="M778 310.5 v-21 a7,7 0 0 1 7,-7 h254 a7,7 0 0 1 7,7 v21 z" fill="#1C6B4A"/>
+<text x="789" y="301.5" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="600" fill="#FFFFFF">dim_grupo_sanguineo</text>
+<text x="789" y="324.5" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#1C6B4A">PK</text>
+<text x="822" y="324.5" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="11.5" fill="#1A1A1A">sk_grupo_sanguineo</text>
+<text x="822" y="343.5" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="11.5" fill="#1A1A1A">grupo</text>
+<text x="822" y="362.5" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="11.5" fill="#1A1A1A">grupo_abo</text>
+<text x="822" y="381.5" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="11.5" fill="#1A1A1A">fator_rh</text>
+<rect x="378" y="255.0" width="330" height="168" rx="7" fill="#FBF6E8" stroke="#7A5C12" stroke-width="1.6"/>
+<path d="M378 283.0 v-21 a7,7 0 0 1 7,-7 h316 a7,7 0 0 1 7,7 v21 z" fill="#7A5C12"/>
+<text x="389" y="274.0" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="600" fill="#FFFFFF">fact_cobertura_mensal</text>
+<text x="389" y="296.0" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="10.5" font-style="italic" fill="#5A6472">AGREGADA  |  GROUP BY mes, produto e grupo  |  medidas ADITIVAS</text>
+<text x="389" y="314.0" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#7A5C12">FK</text>
+<text x="422" y="314.0" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="11.5" fill="#1A1A1A">sk_data</text>
+<text x="389" y="333.0" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#7A5C12">FK</text>
+<text x="422" y="333.0" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="11.5" fill="#1A1A1A">sk_tipo_produto</text>
+<text x="389" y="352.0" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#7A5C12">FK</text>
+<text x="422" y="352.0" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="11.5" fill="#1A1A1A">sk_grupo_sanguineo</text>
+<text x="389" y="371.0" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#7A5C12">M</text>
+<text x="422" y="371.0" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="11.5" fill="#1A1A1A">unidades_aprovadas</text>
+<text x="389" y="390.0" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#7A5C12">M</text>
+<text x="422" y="390.0" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="11.5" fill="#1A1A1A">unidades_rejeitadas</text>
+<text x="389" y="409.0" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#7A5C12">M</text>
+<text x="422" y="409.0" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="11.5" fill="#1A1A1A">qtd_pedida</text>
+<rect x="40" y="552" width="11" height="11" fill="#1C6B4A"/>
+<text x="57" y="562" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="11" fill="#5A6472">dimensao conforme (partilhada)</text>
+<rect x="265" y="552" width="11" height="11" fill="#1F3A5F"/>
+<text x="282" y="562" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="11" fill="#5A6472">dimensao local deste star</text>
+<rect x="480" y="552" width="11" height="11" fill="#8C1D18"/>
+<text x="497" y="562" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="11" fill="#5A6472">tabela de factos    FK chave estrangeira    DD dimensao degenerada    M medida</text>
+<rect x="40" y="532" width="11" height="11" fill="#7A5C12"/>
+<text x="57" y="542" font-family="Segoe UI, Calibri, Helvetica, Arial, sans-serif" font-size="11" fill="#7A5C12" font-weight="700">tabela AGREGADA: nao le a Silver, resume linhas de outros factos da Gold e sobe o grao</text>
+</svg>
