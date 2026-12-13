@@ -11,20 +11,20 @@ responder a essas perguntas, e guarda o **histórico** dos dadores (SCD tipo 2).
 
 ```
  4 sistemas de origem        Bronze              Silver                  Gold
- (bases separadas)           (cópia bruta)       (limpo, última fotografia)  (estrelas)
+ (bases separadas)           (cópia bruta)       (limpo, normalizado)    (estrelas)
 
  sgdd  dadores       ─┐
  sil   laboratório   ─┼──▶  22 tabelas   ──▶   22 tabelas        ──▶   dimensões + factos
- sgi   inventário    ─┤     cada extração       validade de cada        3 cadeias + 2 factos
- sgph  pedidos       ─┘     acrescenta uma      versão (_valido_de      de stock e cobertura
-                            fotografia          fotografia)
+ sgi   inventário    ─┤     cada extração       limpas; 5 delas        3 cadeias + 2 factos
+ sgph  pedidos       ─┘     acrescenta uma      com versões             de stock e cobertura
+                            fotografia
 ```
 
 | Camada | O que guarda | Como é criada |
 | --- | --- | --- |
-| Bronze | Uma fotografia completa das 22 tabelas das fontes, com a hora da extração (`_extraido_em`) | `scripts/extracao/extrair.py` |
-| Silver | Os dados limpos da **última** fotografia do Bronze. É reconstruído em cada execução e faz o papel de staging | `dw/03_silver.sql` |
-| Gold | Dimensões e factos, prontos para consultas. É o único sítio onde o histórico fica guardado, e é atualizado por **merge**: só escreve o que mudou | `dw/04_gold.sql` |
+| Bronze | Uma fotografia completa das 22 tabelas das fontes, com a hora da extração (`_extraido_em`). Nunca se apaga nem se altera | `scripts/extracao/extrair.py` |
+| Silver | Os dados limpos e normalizados. É apagado e reconstruído em cada execução. Para 17 tabelas usa só a **última** fotografia da Bronze. Para as 5 que mudam ao longo do tempo (dadores, unidades do laboratório, unidades do inventário, pedidos e linhas de pedido) compara **todas** as fotografias e guarda uma linha por versão, com `_valido_de`, `_valido_ate`, `_operacao` e `_removido` | `dw/03_silver.sql` |
+| Gold | Dimensões e factos, prontos para consultas. É atualizado por **merge**: só escreve o que mudou. O histórico das dimensões (SCD tipo 2) fica guardado aqui | `dw/04_gold.sql` |
 
 O Gold tem três cadeias, cada uma com uma tabela principal:
 
