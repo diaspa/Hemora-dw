@@ -199,3 +199,21 @@ gerado pelos passos acima:
 ```bash
 docker compose down -v
 ```
+
+## Uso de inteligência artificial
+
+Este trabalho recorreu a ferramentas de inteligência artificial de forma assistida e crítica,
+sobretudo na escrita de código: o gerador de dados sintéticos, os programas de extração e de
+simulação, os scripts de perfil e de diagramas, e parte do SQL repetitivo do Silver e do Gold.
+As decisões de modelação dimensional foram do grupo: a escolha do processo de negócio, a
+definição da granularidade de cada tabela principal, as dimensões e as hierarquias, a
+distinção entre atributos de tipo 1 e de tipo 2, as medidas e a sua aditividade, e as
+alternativas de grão que foram ponderadas e recusadas. Todo o código sugerido foi lido,
+alterado quando era preciso, executado e confirmado contra os dados, e nenhum resultado
+apresentado neste repositório foi aceite sem ser verificado na base.
+
+| Nome | Nº de aluno
+| Carla Andrade | 2100071 
+| Cláudio Silva | 2260375 
+| Paula Dias | 2260389 
+| Filipe Batista | 2190197 
