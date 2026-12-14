@@ -54,11 +54,15 @@ Corra os comandos na pasta do projeto, um de cada vez.
    docker compose up -d
    ```
 
-2. Esperar que as fontes acabem de carregar. O Docker não avisa, por isso confirme que a
-   fonte dos dadores já tem dados (deve dar um número perto de 30 mil):
+2. Esperar que as 4 fontes acabem de carregar. O Docker não avisa, por isso confirme que
+   cada uma já tem dados. Corra os quatro comandos; todos devem dar um número maior que zero
+   (os dadores devem dar 30415). Se algum der erro ou `0`, espere meio minuto e repita:
 
    ```bash
    docker compose exec sgdd psql -U shut -d sgdd -c "SELECT count(*) FROM dadores;"
+   docker compose exec sil psql -U shut -d sil -c "SELECT count(*) FROM unidades;"
+   docker compose exec sgi psql -U shut -d sgi -c "SELECT count(*) FROM unidades;"
+   docker compose exec sgph sh -c 'mysql -ushut -p"$MYSQL_PASSWORD" sgph -e "SELECT count(*) FROM pedidos;"'
    ```
 
 3. Tirar a primeira fotografia das fontes para o Bronze:
@@ -135,6 +139,10 @@ ORDER BY cod_dador, data_inicio;
 Resultado esperado: duas linhas para cada um dos dadores A e B (a primeira com
 `is_current = 0`) e uma só para o C.
 
+Testado a partir de um clone limpo do GitHub: depois da demonstração, a `fact_dadiva` passa
+de 66775 para 66780 linhas e a `fact_gestao_pedidos` de 45549 para 45552 (4 linhas dos
+pedidos novos, menos a linha 45536 apagada).
+
 A simulação só corre uma vez por base de dados. Para repetir, comece do zero (ver abaixo).
 
 ### Segunda execução sem mudanças
@@ -171,6 +179,12 @@ mesmos `sk_dador`. Se uma segunda execução criasse versões novas, as chaves m
   acontecimento: se a origem diz que não aconteceu, não fica). Uma dimensão nunca perde
   membros, porque há factos antigos a apontar para eles. Os membros especiais (chave 0 ou
   negativa) nunca saem.
+- **`Connection refused` na extração.** Quer dizer que uma das fontes ainda está a carregar os
+  CSV. Não é um erro do código: confirme as 4 fontes (passo 2) e repita
+  `docker compose run --rm extracao`. A extração é feita numa só transação, por isso uma
+  tentativa falhada não deixa nada gravado na Bronze.
+- **Avisos `already exists, skipping` no Gold.** São normais: o Postgres corre o `04_gold.sql`
+  no primeiro arranque, ainda com a Bronze vazia, e cria as tabelas. A execução do passo 4 enche-as.
 - **Passos manuais.** O Silver e o Gold têm de ser corridos à mão depois de cada extração
   (passo 4), e é preciso esperar que as fontes carreguem (passo 2).
 - **Sem stock hospitalar.** Os dados gerados não incluem o stock de cada hospital, por isso
